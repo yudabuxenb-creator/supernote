@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SplashScreen } from './components/SplashScreen';
 import { BranchPicker } from './components/BranchPicker';
 import { ShoppingScreen } from './components/ShoppingScreen';
@@ -10,6 +10,14 @@ function App() {
     const savedId = localStorage.getItem('osher-ad-branch');
     return BRANCHES.find((item) => item.id === savedId) ?? null;
   });
+
+  useEffect(() => {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js');
+      });
+    }
+  }, []);
 
   const handleBranchSelect = (selectedBranch: Branch) => {
     localStorage.setItem('osher-ad-branch', selectedBranch.id);
