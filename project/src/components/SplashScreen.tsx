@@ -34,7 +34,7 @@ export function SplashScreen({ onDone }: SplashScreenProps) {
           <div className="absolute inset-0 rounded-3xl bg-white/30 blur-lg scale-110" />
           <div className="relative w-72 h-40 sm:w-80 sm:h-44 rounded-3xl bg-white shadow-2xl flex items-center justify-center overflow-hidden">
             <img
-              src="/image.png"
+              src="/icon-192.png"
               alt="לוגו אושר עד"
               className="w-full h-full object-contain"
             />
